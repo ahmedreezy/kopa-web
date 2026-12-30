@@ -20,10 +20,11 @@ const results = ref(null)
 let searchTimer
 
 const nav = computed(() => [
-  { label: 'Dashboard', to: '/', section: 'dashboard', icon: PhHouse, permission: 'dashboard.view' },
+  { label: 'Dashboard', to: '/dashboard', section: 'dashboard', icon: PhHouse, permission: 'dashboard.view' },
   { label: 'Borrowers', to: '/borrowers', section: 'borrowers', icon: PhAddressBook, permission: 'borrowers.view' },
   { label: 'Loans', to: '/loans', section: 'loans', icon: PhBank, permission: 'loans.view' },
   { label: 'Collections', to: '/collections', section: 'collections', icon: PhMoney, permission: 'collections.view' },
+  { label: 'Payment issues', to: '/payment-issues', section: 'payment-issues', icon: PhMoney, permission: 'repayments.create' },
   { label: 'Reports', to: '/reports', section: 'reports', icon: PhChartBar, permission: 'reports.view' },
   { label: 'Staff & branches', to: '/staff', section: 'staff', icon: PhUsers, permission: 'staff.view' },
   { label: 'Settings', to: '/settings', section: 'settings', icon: PhGear, anyPermission: ['company.manage', 'loan_products.manage'] },

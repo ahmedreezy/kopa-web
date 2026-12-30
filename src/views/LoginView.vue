@@ -17,7 +17,8 @@ async function submit() {
   error.value = ''
   try {
     await auth.signIn(form)
-    router.push(typeof route.query.redirect === 'string' ? route.query.redirect : '/')
+    const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? router.resolve(route.query.redirect) : null
+    router.push(redirect?.meta.permission || redirect?.meta.anyPermission ? redirect.fullPath : '/dashboard')
   } catch (e) {
     error.value = e.response?.data?.message || 'The API is unavailable. Start the Laravel server and try again.'
   } finally { loading.value = false }
@@ -44,7 +45,7 @@ async function submit() {
           <label><span class="label">Password</span><div class="relative"><PhLockKey :size="18" class="absolute left-3 top-1/2 -translate-y-1/2 text-[#98a2b3]"/><input v-model="form.password" type="password" class="field pl-10" autocomplete="current-password" required/></div></label>
         </div>
         <button class="btn-primary mt-6 w-full" :disabled="loading">{{ loading ? 'Signing in' : 'Sign in' }}<PhArrowRight v-if="!loading" :size="17" /></button>
-        <div class="mt-6 border-t border-[#edf0f2] pt-5 text-center text-sm text-[#667085]">New company? <RouterLink to="/register" class="font-semibold text-[#287f71]">Create workspace</RouterLink></div>
+        <div class="mt-6 border-t border-[#edf0f2] pt-5 text-center text-sm text-[#667085]"><RouterLink to="/account" class="font-semibold text-[#287f71]">Customer sign in</RouterLink> · New company? <RouterLink to="/register" class="font-semibold text-[#287f71]">Create workspace</RouterLink></div>
       </form>
     </section>
   </main>

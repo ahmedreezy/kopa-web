@@ -14,7 +14,7 @@ async function submit() {
   error.value = ''
   if (form.password !== form.password_confirmation) { error.value = 'The passwords do not match.'; return }
   loading.value = true
-  try { await auth.register(form); router.push('/') }
+  try { await auth.register(form); router.push('/dashboard') }
   catch (e) { error.value = e.response?.data?.message || Object.values(e.response?.data?.errors || {})[0]?.[0] || 'Company setup failed.' }
   finally { loading.value = false }
 }

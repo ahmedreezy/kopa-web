@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@phosphor-icons/vue": "^2.2.1",
     "@tailwindcss/vite": "latest",
     "@uppy/core": "^6.0.1",

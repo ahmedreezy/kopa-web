@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { PhBuildings, PhCheckCircle, PhScales } from '@phosphor-icons/vue'
 import { useAuthStore } from '../stores/auth'
+import MarketplacePanel from '../components/MarketplacePanel.vue'
 import LoanProductsPanel from '../components/LoanProductsPanel.vue'
 import api from '../services/api'
 
@@ -43,9 +44,11 @@ onMounted(() => { if (auth.can('company.manage')) load() })
   <div class="settings-workspace">
     <nav class="section-tabs" aria-label="Settings sections">
       <button v-if="auth.can('company.manage')" :class="{ active: activeTab === 'company' }" @click="activeTab = 'company'"><PhBuildings :size="18"/>Company & compliance</button>
+      <button v-if="auth.can('company.manage')" :class="{ active: activeTab === 'marketplace' }" @click="activeTab = 'marketplace'">Public listing</button>
       <button v-if="auth.can('loan_products.manage')" :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'"><PhScales :size="18"/>Loan products</button>
     </nav>
-    <LoanProductsPanel v-if="activeTab === 'products'"/>
+    <MarketplacePanel v-if="activeTab === 'marketplace'"/>
+    <LoanProductsPanel v-else-if="activeTab === 'products'"/>
     <section v-else class="premium-panel overflow-hidden">
       <header class="panel-heading"><div><p class="eyebrow">Workspace profile</p><h2>Company & compliance</h2><p>These details appear on agreements and immutable payment receipts.</p></div><PhCheckCircle :size="24" class="text-[#287f71]"/></header>
       <div v-if="loading" class="skeleton-stack m-7"><i/><i/><i/></div>

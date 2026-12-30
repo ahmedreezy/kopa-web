@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { PhArrowLeft, PhDownloadSimple, PhFile, PhPencilSimple, PhPhone, PhPlus, PhShieldCheck } from '@phosphor-icons/vue'
+import CustomerAccess from '../components/CustomerAccess.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { date, money } from '../utils/formatters'
 import { useAuthStore } from '../stores/auth'
@@ -22,6 +23,7 @@ onMounted(load)
     <div v-if="loading" class="skeleton-stack"><i/><i/><i/></div><p v-else-if="error && !borrower" class="form-error">{{ error }} <button class="font-semibold underline" @click="load">Retry</button></p>
     <template v-else>
       <section class="profile-hero"><div class="profile-avatar">{{ initials }}</div><div class="profile-identity"><p class="eyebrow">{{ borrower.borrower_type?.replace('_', ' ') }}</p><h2>{{ borrower.full_name }}</h2><p>{{ borrower.phone_number }} · {{ borrower.district }}</p></div><div class="profile-actions"><a :href="`tel:${borrower.phone_number}`" class="btn-secondary"><PhPhone :size="17"/>Call</a><button v-if="auth.can('borrowers.export')" class="btn-secondary" :disabled="exporting" @click="exportCsv"><PhDownloadSimple :size="17"/>CSV</button><RouterLink v-if="auth.can('borrowers.manage')" :to="`/borrowers/${borrower.id}/edit`" class="btn-secondary"><PhPencilSimple :size="17"/>Edit</RouterLink><RouterLink v-if="auth.can('loans.manage')" :to="{ path: '/loans/new', query: { borrower: borrower.id } }" class="btn-primary"><PhPlus :size="17"/>New loan</RouterLink></div></section>
+      <CustomerAccess v-if="auth.can('borrowers.manage')" :key="borrower.id" :borrower="borrower"/>
       <nav class="record-tabs" aria-label="Borrower profile sections"><button v-for="item in ['overview', ...(auth.can('documents.view') ? ['documents'] : []), 'next of kin','loans']" :key="item" :class="{ active: tab === item }" @click="tab = item">{{ item }}</button></nav>
       <p v-if="error" class="form-error">{{ error }}</p>
       <section v-if="tab === 'overview'" class="detail-grid">
